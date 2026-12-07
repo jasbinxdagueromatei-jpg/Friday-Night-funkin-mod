@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FNF Mods - Android</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0f0f17;
+      color: #ffffff;
+      padding: 14px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 8px 16px 8px;
+      border-bottom: 2px solid #ff2a85;
+      margin-bottom: 18px;
+    }
+
+    .logo-mini {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      text-align: left;
+    }
+
+    .header-text h1 {
+      font-size: 1.55rem;
+      color: #ff2a85;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px rgba(255, 42, 133, 0.45);
+      line-height: 1.1;
+    }
+
+    .header-text p {
+      color: #b8b8d0;
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-join {
+      background: linear-gradient(90deg, #ff2a85, #7928ca);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .creators-box {
+      background-color: #191927;
+      border: 1px solid #2d2d44;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: #cfcfe6;
+    }
+
+    .creators-box strong {
+      color: #00f0ff;
+    }
+
+    .mods-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .mod-card {
+      background-color: #181824;
+      border: 1px solid #2b2b40;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .mod-image-link {
+      display: block;
+      position: relative;
+      text-decoration: none;
+      background-color: #ffffff;
+    }
+
+    .mod-image-link img {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .download-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #00f0ff;
+      border: 1px solid #00f0ff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    .mod-info {
+      padding: 14px;
+    }
+
+    .mod-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mod-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .mod-tag {
+      background-color: #29293d;
+      color: #ff66a3;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .mod-author {
+      font-size: 0.82rem;
+      color: #00f0ff;
+      margin-bottom: 8px;
+    }
+
+    .mod-desc {
+      font-size: 0.9rem;
+      color: #c4c4d8;
+      line-height: 1.4;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background-color: #1b1b29;
+      border: 1px solid #ff2a85;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .modal-content h2 {
+      color: #ff2a85;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .modal-content p {
+      font-size: 0.9rem;
+      color: #d6d6e8;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .modal-content ul {
+      margin-left: 18px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #b8b8d0;
+    }
+
+    .modal-content li {
+      margin-bottom: 6px;
+    }
+
+    .btn-wa {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background-color: #1db954;
+      color: #0b140e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .btn-close {
+      background-color: #2e2e44;
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img class="logo-mini" src="PON_AQUI_EL_ENLACE_DE_LA_IMAGEN_BF_CASCO" alt="Logo Boyfriend Constructor" />
+    <div class="header-text">
+      <h1>FNF Mods</h1>
+      <p>Mods exclusivos para Android • Psych Engine y más</p>
+    </div>
+  </header>
+
+  <div class="top-bar">
+    <span style="font-size: 0.85rem; color: #9d9db8;">Toca la imagen de un mod para abrir su enlace</span>
+    <button class="btn-join" onclick="abrirModal()">+ Unirse / Enviar Mod</button>
+  </div>
+
+  <!-- LISTA DE CREADORES OFICIALES -->
+  <div class="creators-box">
+    <strong>Creadores verificados:</strong> JasbinXD
+  </div>
+
+  <!-- LISTA DE MODS -->
+  <div class="mods-grid" id="lista-mods">
+
+    <!-- ========================================== -->
+    <!-- MOD #1: VERITY                               -->
+    <!-- ========================================== -->
+    <div class="mod-card">
+      <a class="mod-image-link" href="https://www.mediafire.com/file/jb4d16v54rqvzm5/verity.zip/file" target="_blank" rel="noopener">
+        <img src="PON_AQUI_EL_ENLACE_DE_LA_IMAGEN_VERITY" alt="Portada de Verity" />
+        <span class="download-badge">Abrir en MediaFire (.ZIP)</span>
+      </a>
+      <div class="mod-info">
+        <div class="mod-header">
+          <span class="mod-title">Verity</span>
+          <span class="mod-tag">Psych Engine (.ZIP)</span>
+        </div>
+        <div class="mod-author">Subido por: JasbinXD</div>
+        <p class="mod-desc">
+          Paquete de mod Verity para Android. Toca la imagen de arriba para abrir el enlace de MediaFire.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VENTANA DE REGLAS Y GRUPO DE WHATSAPP -->
+  <div class="modal" id="modal-unirse">
+    <div class="modal-content">
+      <h2>¿Quieres subir mods? ¿Quieres registrarte?</h2>
+      <p>Métete al grupo de WhatsApp, te revisaré. La publicación en la página la manejo yo directamente.</p>
+      <ul>
+        <li>Tendrás que ponerte o crearte una cuenta (por ejemplo, <em>Fulanito de tal</em> y cosas así) para identificarte.</li>
+        <li>Decirme para qué versión será tu mod o para qué motor de FNF para celulares será.</li>
+        <li>Mandar tu archivo y portada al grupo para revisión; nomás yo tendré que subirlo en la página.</li>
+      </ul>
+      <a class="btn-wa" href="https://chat.whatsapp.com/GYdZ43CLDliCYEgSdTk68k?s=cl&p=a&iam=2" target="_blank" rel="noopener">Ir al grupo de WhatsApp</a>
+      <button class="btn-close" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    function abrirModal() {
+      document.getElementById('modal-unirse').style.display = 'flex';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal-unirse').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
